@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kids Zone – Learn • Play • Grow</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ========== RESET & BASE ========== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;overflow-x:hidden}
+button{cursor:pointer;font-family:'Fredoka One',cursive;border:none;outline:none}
+input{font-family:'Nunito',sans-serif;outline:none}
+
+/* ========== CSS VARIABLES ========== */
+:root{
+  --yellow:#FFD93D;
+  --orange:#FF6B35;
+  --pink:#FF4E91;
+  --blue:#4ECDC4;
+  --purple:#A855F7;
+  --green:#6BCB77;
+  --sky:#45B7D1;
+  --red:#FF6B6B;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#f0f4ff}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--purple),#667eea);border-radius:10px}
+
+/* ========== ANIMATIONS ========== */
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes float{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(-20px) rotate(6deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes starBurst{0%{transform:scale(0) rotate(0deg);opacity:1}100%{transform:scale(2.5) rotate(720deg) translateY(-120px);opacity:0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+
+/* ========== NAVBAR ========== */
+#navbar{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  padding:.7rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:.5rem;
+  position:sticky;top:0;z-index:1000;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+}
+#logo{display:flex;align-items:center;gap:.5rem;cursor:pointer;text-decoration:none}
+#logo-icon{font-size:2rem;animation:bounce 2s infinite}
+#logo-text{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--yellow);line-height:1}
+#logo-tag{font-family:'Nunito',sans-serif;font-size:.62rem;color:rgba(255,255,255,.8);letter-spacing:.12em}
+#nav-links{display:flex;gap:.3rem;flex-wrap:wrap}
+.nav-btn{
+  background:rgba(255,255,255,.1);border:2px solid transparent;
+  color:white;padding:.4rem .75rem;border-radius:20px;
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:.75rem;
+  transition:all .2s;
+}
+.nav-btn:hover{transform:scale(1.05);background:rgba(255,255,255,.2)}
+.nav-btn.active{background:rgba(255,255,255,.3);border-color:var(--yellow)}
+
+/* ========== PAGES ========== */
+.page{display:none;animation:fadeInUp .4s ease}
+.page.active{display:block}
+.page-full{min-height:calc(100vh - 58px)}
+
+/* ========== FOOTER ========== */
+footer{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:rgba(255,255,255,.8);text-align:center;
+  padding:1.2rem;font-family:'Nunito',sans-serif;font-weight:600;font-size:.88rem;
+}
+footer span{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1rem}
+
+/* ========== FLOATING STARS ========== */
+#star-container{position:fixed;inset:0;pointer-events:none;z-index:9999}
+.star-particle{
+  position:absolute;font-size:2rem;
+  animation:starBurst 1.4s ease-out forwards;
+}
+
+/* ========== GENERIC CARD ========== */
+.card{background:white;border-radius:24px;padding:1.5rem;box-shadow:0 8px 30px rgba(0,0,0,.12);transition:all .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.18)}
+
+/* ========== BIG BUTTON ========== */
+.btn{
+  display:inline-block;padding:.7rem 1.6rem;border-radius:20px;
+  font-family:'Fredoka One',cursive;font-size:1rem;color:white;
+  border:none;transition:all .25s;box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+.btn:hover{transform:translateY(-2px) scale(1.04);filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* =====================================================
+   HOME PAGE
+===================================================== */
+#home{background:linear-gradient(180deg,#667eea 0%,#f0f4ff 35%)}
+.hero{text-align:center;padding:3rem 1rem 2rem;position:relative;overflow:hidden}
+.hero-floaters{position:absolute;inset:0;pointer-events:none}
+.floater{position:absolute;animation:float 3s ease-in-out infinite alternate;opacity:.75}
+.hero-unicorn{font-size:5rem;display:block;animation:bounce 2.5s infinite;line-height:1}
+.hero-title{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2.5rem,8vw,5rem);
+  color:white;
+  text-shadow:0 4px 20px rgba(0,0,0,.3),0 0 40px rgba(255,217,61,.5);
+  margin:.4rem 0;
+}
+.hero-sub{
+  font-family:'Nunito',sans-serif;font-weight:700;
+  font-size:clamp(.95rem,3vw,1.4rem);
+  color:rgba(255,255,255,.9);letter-spacing:.2em;margin-bottom:1.8rem;
+}
+.hero-cta{
+  background:linear-gradient(135deg,var(--yellow),var(--orange));
+  padding:1rem 2.5rem;border-radius:50px;font-size:1.3rem;
+  box-shadow:0 8px 30px rgba(255,107,53,.45);animation:pulse 2.2s infinite;
+}
+.section-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:1.4rem;padding:1rem 2rem 3rem;max-width:1200px;margin:0 auto;
+}
+.section-card{
+  border-radius:24px;padding:2rem;cursor:pointer;
+  box-shadow:0 8px 30px rgba(0,0,0,.1);transition:all .3s;border:3px solid white;
+}
+.section-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.section-card-icon{font-size:3.5rem;text-align:center;margin-bottom:.5rem}
+.section-card-title{font-family:'Fredoka One',cursive;font-size:1.55rem;text-align:center;margin-bottom:.25rem}
+.section-card-desc{font-family:'Nunito',sans-serif;color:rgba(0,0,0,.55);text-align:center;font-weight:600}
+
+/* =====================================================
+   ALPHABET PAGE
+===================================================== */
+#alphabet{background:linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%);padding:2rem 1rem}
+.alpha-heading{text-align:center;font-family:'Fredoka One',cursive;font-size:2.4rem;color:var(--orange);margin-bottom:1rem}
+.alpha-controls{display:flex;justify-content:center;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.alpha-card{
+  background:white;border-radius:32px;padding:2.5rem 3.5rem;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.15);
+  max-width:340px;margin:0 auto 1.5rem;animation:slideIn .4s ease;
+  transition:border-color .3s;
+}
+.alpha-big{font-family:'Fredoka One',cursive;font-size:7.5rem;line-height:1}
+.alpha-emoji{font-size:4.5rem;margin:.3rem 0}
+.alpha-word{font-family:'Nunito',sans-serif;font-size:1.7rem;font-weight:800;color:#333;margin-bottom:.8rem}
+.alpha-nav{display:flex;gap:.9rem;align-items:center;justify-content:center;margin-bottom:1rem}
+.alpha-counter{
+  font-family:'Fredoka One',cursive;font-size:1.15rem;color:var(--orange);
+  background:white;padding:.4rem 1.3rem;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.1)
+}
+.alpha-dots{display:flex;gap:.25rem;flex-wrap:wrap;max-width:480px;margin:0 auto;justify-content:center}
+.alpha-dot{width:11px;height:11px;border-radius:50%;background:#ddd;cursor:pointer;transition:all .2s}
+.alpha-dot.done{background:var(--green)}
+.alpha-dot.current{transform:scale(1.6)}
+.alpha-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));
+  gap:.5rem;max-width:900px;margin:0 auto;padding:1rem;
+}
+.alpha-grid-item{
+  border-radius:16px;padding:.7rem;text-align:center;cursor:pointer;
+  transition:all .2s;box-shadow:0 4px 12px rgba(0,0,0,.14);
+}
+.alpha-grid-item:hover{transform:scale(1.12)}
+.alpha-grid-letter{font-family:'Fredoka One',cursive;font-size:1.75rem;color:white}
+.alpha-grid-emoji{font-size:1.15rem}
+
+/* =====================================================
+   NUMBERS PAGE
+===================================================== */
+#numbers{background:linear-gradient(135deg,#d4fc79 0%,#96e6a1 100%);padding:2rem 1rem}
+.num-heading{text-align:center;font-family:'Fredoka One',cursive;font-size:2.4rem;color:#2d6a4f;margin-bottom:2rem}
+.num-card{
+  background:white;border-radius:32px;padding:2rem 3rem;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.15);
+  max-width:360px;margin:0 auto 1.5rem;animation:slideIn .3s ease;
+  transition:border-color .3s;
+}
+.num-big{font-family:'Fredoka One',cursive;font-size:7rem;line-height:1}
+.num-emojis{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:1rem 0;max-width:300px;margin-inline:auto}
+.num-name{font-family:'Nunito',sans-serif;font-size:1.7rem;font-weight:800;color:#333;margin-bottom:.8rem}
+.num-nav{display:flex;gap:.7rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.num-input{
+  width:72px;text-align:center;font-family:'Fredoka One',cursive;font-size:1.45rem;
+  border-radius:16px;padding:.45rem;transition:border-color .3s;
+}
+.num-quick{display:flex;gap:.4rem;flex-wrap:wrap;max-width:420px;margin:0 auto;justify-content:center}
+.num-quick-btn{
+  background:white;border-radius:12px;padding:.4rem .85rem;
+  font-family:'Fredoka One',cursive;font-size:1rem;
+  border:2px solid transparent;transition:all .2s;cursor:pointer;
+}
+
+/* =====================================================
+   MULTIPLICATION PAGE
+===================================================== */
+#multiplication{background:linear-gradient(135deg,#a1c4fd 0%,#c2e9fb 100%);padding:2rem 1rem}
+.mul-heading{text-align:center;font-family:'Fredoka One',cursive;font-size:2.4rem;color:#1a56db;margin-bottom:1.5rem}
+.mul-hint{text-align:center;font-family:'Nunito',sans-serif;font-size:1.15rem;font-weight:700;color:#1a56db;margin-bottom:1.5rem}
+.mul-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:1rem;max-width:800px;margin:0 auto;
+}
+.mul-tile{
+  border-radius:24px;padding:1.5rem;text-align:center;cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.15);transition:all .3s;border:3px solid white;
+}
+.mul-tile:hover{transform:translateY(-6px) scale(1.04)}
+.mul-tile-num{font-family:'Fredoka One',cursive;font-size:3rem;color:white}
+.mul-tile-label{font-family:'Nunito',sans-serif;font-weight:800;color:white;font-size:.88rem}
+.mul-tile-check{font-size:1.15rem;margin-bottom:.2rem}
+.mul-detail{max-width:480px;margin:0 auto}
+.mul-back-row{text-align:center;margin-bottom:1rem}
+.mul-table-card{
+  background:white;border-radius:28px;padding:2rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.15);
+  transition:border-color .3s;
+}
+.mul-table-title{font-family:'Fredoka One',cursive;font-size:1.9rem;text-align:center;margin-bottom:1.4rem}
+.mul-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.55rem 1rem;border-radius:12px;margin-bottom:.45rem;
+  animation:fadeInUp .3s ease both;border:2px solid transparent;
+}
+.mul-row:nth-child(even){opacity:.85}
+.mul-row-lhs{font-family:'Nunito',sans-serif;font-weight:700;color:#555;font-size:1rem}
+.mul-row-eq{font-size:1rem;color:#bbb}
+.mul-row-ans{font-family:'Fredoka One',cursive;font-size:1.5rem;min-width:50px;text-align:right}
+.mul-read-row{text-align:center;margin-top:1.4rem}
+
+/* =====================================================
+   READING PAGE
+===================================================== */
+#reading{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);padding:2rem 1rem}
+.read-heading{text-align:center;font-family:'Fredoka One',cursive;font-size:2.4rem;color:white;margin-bottom:2rem}
+.read-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+  gap:1.4rem;max-width:1000px;margin:0 auto;
+}
+.read-card{
+  background:white;border-radius:24px;padding:2rem;cursor:pointer;
+  box-shadow:0 8px 30px rgba(0,0,0,.15);transition:all .3s;border:3px solid transparent;
+}
+.read-card:hover{transform:translateY(-6px)}
+.read-card-icon{font-size:3rem;text-align:center;margin-bottom:.4rem}
+.read-card-title{font-family:'Fredoka One',cursive;font-size:1.45rem;text-align:center;margin-bottom:.4rem}
+.read-card-preview{
+  font-family:'Nunito',sans-serif;color:#666;text-align:center;font-size:.88rem;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+}
+.read-detail{max-width:600px;margin:0 auto}
+.read-back-row{margin-bottom:.8rem}
+.read-passage-card{
+  background:white;border-radius:28px;padding:2rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.2);border:4px solid transparent;
+}
+.read-title-row{text-align:center;margin-bottom:1.3rem}
+.read-passage-icon{font-size:3.8rem}
+.read-passage-title{font-family:'Fredoka One',cursive;font-size:2rem}
+.read-text{
+  font-family:'Nunito',sans-serif;font-size:1.25rem;
+  line-height:2.2;color:#333;margin-bottom:1.3rem;
+}
+.read-word{border-radius:6px;padding:2px 4px;transition:all .2s;font-weight:600}
+.read-word.highlight{color:white;font-weight:800}
+.read-controls{text-align:center}
+
+/* =====================================================
+   QUIZ PAGE
+===================================================== */
+#quiz{
+  background:linear-gradient(135deg,#e0c3fc 0%,#8ec5fc 100%);
+  min-height:calc(100vh - 58px);
+  display:flex;align-items:center;justify-content:center;padding:2rem 1rem;
+}
+.quiz-wrap{max-width:480px;width:100%}
+.quiz-progress-bar-bg{background:rgba(255,255,255,.4);border-radius:20px;height:13px;margin-bottom:1.4rem;overflow:hidden}
+.quiz-progress-bar{height:100%;border-radius:20px;background:linear-gradient(135deg,var(--purple),#6366f1);transition:width .5s ease}
+.quiz-meta{display:flex;justify-content:space-between;margin-bottom:1rem}
+.quiz-num{font-family:'Nunito',sans-serif;font-weight:800;color:rgba(255,255,255,.9)}
+.quiz-score-label{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem}
+.quiz-card{background:white;border-radius:28px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,.15);animation:slideIn .4s ease}
+.quiz-question{
+  font-family:'Fredoka One',cursive;font-size:1.55rem;color:#333;text-align:center;
+  padding:1rem;background:#f8f9ff;border-radius:16px;margin-bottom:1.8rem;
+}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.quiz-opt{
+  background:white;border-radius:16px;padding:.8rem;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.97rem;color:#333;
+  display:flex;align-items:center;gap:.5rem;
+  border:3px solid transparent;transition:all .3s;cursor:pointer;
+}
+.quiz-opt:hover:not(.answered){transform:scale(1.04)}
+.quiz-opt.correct{background:#6BCB7722;border-color:#6BCB77}
+.quiz-opt.wrong{background:#FF6B6B22;border-color:#FF6B6B}
+.quiz-opt-label{
+  color:white;border-radius:8px;padding:.2rem .5rem;
+  font-family:'Fredoka One',cursive;min-width:28px;text-align:center;
+}
+.quiz-feedback{text-align:center;margin-top:1.4rem;animation:fadeInUp .3s ease}
+.quiz-feedback-text{font-family:'Fredoka One',cursive;font-size:1.35rem;margin-bottom:.9rem}
+.quiz-result-wrap{
+  background:white;border-radius:32px;padding:3rem;text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.2);max-width:400px;margin:0 auto;
+  animation:fadeInUp .5s ease;
+}
+.quiz-result-trophy{font-size:5rem;margin-bottom:1rem}
+.quiz-result-title{font-family:'Fredoka One',cursive;font-size:2.4rem;color:var(--purple)}
+.quiz-result-score{font-family:'Fredoka One',cursive;font-size:4rem;color:var(--orange);margin:.5rem 0}
+.quiz-result-stars{font-size:2rem;margin:1rem 0}
+.quiz-result-msg{font-family:'Nunito',sans-serif;font-weight:700;color:#888;margin-bottom:1.5rem}
+
+/* =====================================================
+   DASHBOARD PAGE
+===================================================== */
+#dashboard{background:linear-gradient(135deg,#ffecd2 0%,#fcb69f 50%,#ffecd2 100%);padding:2rem 1rem}
+.dash-heading{text-align:center;font-family:'Fredoka One',cursive;font-size:2.4rem;color:var(--orange);margin-bottom:2rem}
+.dash-inner{max-width:820px;margin:0 auto}
+.dash-stars-card{
+  background:white;border-radius:24px;padding:1.5rem;text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,.1);margin-bottom:1.5rem;border:3px solid var(--yellow);
+}
+.dash-stars-title{font-family:'Fredoka One',cursive;color:var(--orange);font-size:1.25rem;margin-bottom:.4rem}
+.dash-stars-display{font-size:2.8rem;margin:.3rem 0}
+.dash-stars-sub{font-family:'Nunito',sans-serif;font-weight:800;color:#aaa;font-size:.88rem}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;margin-bottom:1.5rem}
+@media(max-width:560px){.dash-grid{grid-template-columns:1fr}}
+.dash-bars-card{background:white;border-radius:24px;padding:1.5rem;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+.dash-bars-title{font-family:'Fredoka One',cursive;color:var(--orange);font-size:1.25rem;margin-bottom:1rem}
+.dash-bar-item{margin-bottom:1rem}
+.dash-bar-labels{display:flex;justify-content:space-between;margin-bottom:.25rem}
+.dash-bar-name{font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;color:#555}
+.dash-bar-pct{font-family:'Fredoka One',cursive;font-size:.95rem}
+.dash-bar-bg{background:#f0f0f0;border-radius:20px;height:13px;overflow:hidden}
+.dash-bar-fill{height:100%;border-radius:20px;transition:width 1.2s ease;min-width:0}
+.dash-chart-card{background:white;border-radius:24px;padding:1.5rem;box-shadow:0 8px 30px rgba(0,0,0,.1);text-align:center}
+.dash-chart-title{font-family:'Fredoka One',cursive;color:var(--orange);font-size:1.25rem;margin-bottom:1rem}
+#donutCanvas{max-width:100%;border-radius:50%}
+.dash-legend{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:1rem}
+.dash-legend-item{display:flex;align-items:center;gap:.3rem}
+.dash-legend-dot{width:10px;height:10px;border-radius:50%}
+.dash-legend-label{font-family:'Nunito',sans-serif;font-size:.75rem;color:#555;font-weight:700}
+
+/* Word Pronouncer */
+.pronouncer-card{
+  background:white;border-radius:24px;padding:2rem;
+  box-shadow:0 8px 30px rgba(0,0,0,.1);text-align:center;
+  max-width:420px;margin:0 auto;border:3px solid var(--yellow);
+}
+.pronouncer-icon{font-size:2.5rem;margin-bottom:.4rem}
+.pronouncer-title{font-family:'Fredoka One',cursive;color:var(--orange);font-size:1.45rem;margin-bottom:.9rem}
+.pronouncer-input{
+  width:100%;padding:.75rem 1rem;border-radius:16px;
+  border:2px solid var(--yellow);font-size:1.05rem;
+  margin-bottom:.9rem;transition:border-color .2s;
+}
+.pronouncer-input:focus{border-color:var(--orange)}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:600px){
+  .alpha-card{padding:1.8rem 2rem}
+  .alpha-big{font-size:5.5rem}
+  .num-big{font-size:5rem}
+  .section-cards{padding:1rem 1rem 2.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <div id="logo" onclick="showPage('home')">
+    <span id="logo-icon">🌟</span>
+    <div>
+      <div id="logo-text">Kids Zone</div>
+      <div id="logo-tag">LEARN • PLAY • GROW</div>
+    </div>
+  </div>
+  <div id="nav-links">
+    <button class="nav-btn" onclick="showPage('home')">🏠 Home</button>
+    <button class="nav-btn" onclick="showPage('alphabet')">🔤 Alphabet</button>
+    <button class="nav-btn" onclick="showPage('numbers')">🔢 Numbers</button>
+    <button class="nav-btn" onclick="showPage('multiplication')">✖️ Tables</button>
+    <button class="nav-btn" onclick="showPage('reading')">📖 Reading</button>
+    <button class="nav-btn" onclick="showPage('quiz')">🎯 Quiz</button>
+    <button class="nav-btn" onclick="showPage('dashboard')">📊 Progress</button>
+  </div>
+</nav>
+
+<!-- ==================== STAR CONTAINER ==================== -->
+<div id="star-container"></div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="home" class="page active page-full">
+  <div class="hero">
+    <div class="hero-floaters" id="heroFloaters"></div>
+    <span class="hero-unicorn">🦄</span>
+    <h1 class="hero-title">Kids Zone!</h1>
+    <p class="hero-sub">✨ LEARN • PLAY • GROW ✨</p>
+    <button class="btn hero-cta" onclick="showPage('alphabet')">🚀 Start Learning!</button>
+  </div>
+  <div class="section-cards" id="sectionCards"></div>
+</div>
+
+<!-- ==================== ALPHABET PAGE ==================== -->
+<div id="alphabet" class="page page-full">
+  <h1 class="alpha-heading">🔤 Alphabet Adventure!</h1>
+  <div class="alpha-controls">
+    <button class="btn" id="alphaToggleBtn" style="background:linear-gradient(135deg,var(--orange),#ff8c42)" onclick="toggleAlphaView()">🔤 See All Letters</button>
+  </div>
+  <div id="alphaFocus">
+    <div class="alpha-card" id="alphaCard" style="border:4px solid var(--red)">
+      <div class="alpha-big" id="alphaLetter" style="color:var(--red)">A</div>
+      <div class="alpha-emoji" id="alphaEmoji">🍎</div>
+      <div class="alpha-word" id="alphaWord">A for Apple</div>
+      <button class="btn" id="alphaSpeakBtn" style="background:linear-gradient(135deg,var(--red),#ff8888)" onclick="alphaPronounce()">🔊 Listen</button>
+    </div>
+    <div class="alpha-nav">
+      <button class="btn" id="alphaPrev" style="background:linear-gradient(135deg,var(--purple),#9b59b6)" onclick="alphaGo(-1)" disabled>◀ Prev</button>
+      <div class="alpha-counter" id="alphaCounter">1 / 26</div>
+      <button class="btn" id="alphaNext" style="background:linear-gradient(135deg,var(--purple),#9b59b6)" onclick="alphaGo(1)">Next ▶</button>
+    </div>
+    <div class="alpha-dots" id="alphaDots"></div>
+  </div>
+  <div id="alphaGrid" class="alpha-grid" style="display:none"></div>
+</div>
+
+<!-- ==================== NUMBERS PAGE ==================== -->
+<div id="numbers" class="page page-full">
+  <h1 class="num-heading">🔢 Number Fun!</h1>
+  <div class="num-card" id="numCard" style="border:4px solid var(--red)">
+    <div class="num-big" id="numBig" style="color:var(--red)">1</div>
+    <div class="num-emojis" id="numEmojis"></div>
+    <div class="num-name" id="numName">One</div>
+    <button class="btn" id="numSpeakBtn" style="background:linear-gradient(135deg,var(--red),#ff8888)" onclick="numPronounce()">🔊 Listen</button>
+  </div>
+  <div class="num-nav">
+    <button class="btn" id="numPrev" style="background:linear-gradient(135deg,var(--purple),#9b59b6)" onclick="numGo(-1)" disabled>◀ Prev</button>
+    <input type="number" class="num-input" id="numInput" min="1" max="100" value="1" style="border:3px solid var(--red)" oninput="numSetDirect(this.value)"/>
+    <button class="btn" id="numNext" style="background:linear-gradient(135deg,var(--purple),#9b59b6)" onclick="numGo(1)">Next ▶</button>
+  </div>
+  <div class="num-quick" id="numQuick"></div>
+</div>
+
+<!-- ==================== MULTIPLICATION PAGE ==================== -->
+<div id="multiplication" class="page page-full">
+  <h1 class="mul-heading">✖️ Times Tables!</h1>
+  <div id="mulGrid">
+    <p class="mul-hint">Pick a table to learn! 👇</p>
+    <div class="mul-grid" id="mulTileGrid"></div>
+  </div>
+  <div id="mulDetail" style="display:none" class="mul-detail">
+    <div class="mul-back-row">
+      <button class="btn" style="background:linear-gradient(135deg,#6B7280,#9ca3af)" onclick="mulBack()">← Back</button>
+    </div>
+    <div class="mul-table-card" id="mulTableCard">
+      <div class="mul-table-title" id="mulTableTitle"></div>
+      <div id="mulTableRows"></div>
+      <div class="mul-read-row">
+        <button class="btn" id="mulReadBtn" style="background:linear-gradient(135deg,var(--sky),#70b8d4)" onclick="mulRead()">🔊 Read Aloud</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== READING PAGE ==================== -->
+<div id="reading" class="page page-full">
+  <h1 class="read-heading">📖 Reading Corner!</h1>
+  <div id="readGrid" class="read-grid"></div>
+  <div id="readDetail" style="display:none" class="read-detail">
+    <div class="read-back-row">
+      <button class="btn" style="background:rgba(255,255,255,.3)" onclick="readBack()">← Back to Stories</button>
+    </div>
+    <div class="read-passage-card" id="readPassageCard">
+      <div class="read-title-row">
+        <div class="read-passage-icon" id="readPassageIcon"></div>
+        <div class="read-passage-title" id="readPassageTitle"></div>
+      </div>
+      <div class="read-text" id="readText"></div>
+      <div class="read-controls">
+        <button class="btn" id="readPlayBtn" onclick="readPlay()">🔊 Read Aloud</button>
+        <button class="btn" id="readStopBtn" style="background:linear-gradient(135deg,var(--red),#ff8888);display:none" onclick="readStop()">⏹ Stop</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== QUIZ PAGE ==================== -->
+<div id="quiz" class="page">
+  <div id="quizActive" class="quiz-wrap">
+    <div class="quiz-progress-bar-bg">
+      <div class="quiz-progress-bar" id="quizProgressBar" style="width:0%"></div>
+    </div>
+    <div class="quiz-meta">
+      <span class="quiz-num" id="quizNum">Question 1 of 10</span>
+      <span class="quiz-score-label" id="quizScoreLabel">⭐ Score: 0</span>
+    </div>
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback" style="display:none">
+        <div class="quiz-feedback-text" id="quizFeedbackText"></div>
+        <button class="btn" id="quizNextBtn" style="background:linear-gradient(135deg,var(--purple),#9b59b6)" onclick="quizNext()">Next Question ▶</button>
+      </div>
+    </div>
+  </div>
+  <div id="quizResult" style="display:none">
+    <div class="quiz-result-wrap">
+      <div class="quiz-result-trophy" id="resultTrophy"></div>
+      <div class="quiz-result-title">Quiz Done!</div>
+      <div class="quiz-result-score" id="resultScore"></div>
+      <div class="quiz-result-stars" id="resultStars"></div>
+      <div class="quiz-result-msg" id="resultMsg"></div>
+      <button class="btn" style="background:linear-gradient(135deg,var(--purple),#9b59b6)" onclick="quizRestart()">🔄 Try Again!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DASHBOARD PAGE ==================== -->
+<div id="dashboard" class="page page-full">
+  <h1 class="dash-heading">📊 My Progress!</h1>
+  <div class="dash-inner">
+    <div class="dash-stars-card">
+      <div class="dash-stars-title">Total Stars Earned</div>
+      <div class="dash-stars-display" id="dashStars">⭐</div>
+      <div class="dash-stars-sub">Keep learning to earn more stars!</div>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-bars-card">
+        <div class="dash-bars-title">📈 Learning Progress</div>
+        <div id="dashBars"></div>
+      </div>
+      <div class="dash-chart-card">
+        <div class="dash-chart-title">🎨 Activity Chart</div>
+        <canvas id="donutCanvas" width="220" height="220"></canvas>
+        <div class="dash-legend" id="dashLegend"></div>
+      </div>
+    </div>
+    <div class="pronouncer-card">
+      <div class="pronouncer-icon">🔊</div>
+      <div class="pronouncer-title">Word Pronouncer</div>
+      <input type="text" class="pronouncer-input" id="pronouncerInput" placeholder="Type any word..." onkeydown="if(event.key==='Enter')pronounceWord()"/>
+      <button class="btn" id="pronouncerBtn" style="background:linear-gradient(135deg,var(--orange),#ffaa42);width:100%" onclick="pronounceWord()">🔊 Pronounce</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <span>Kids Zone</span> • Learn • Play • Grow 🌟 Made with ❤️ for little learners
+</footer>
+
+<script>
+/* =============================================================
+   DATA
+============================================================= */
+const ALPHABET_DATA = [
+  {letter:'A',word:'Apple',emoji:'🍎',color:'#FF6B6B'},
+  {letter:'B',word:'Ball',emoji:'⚽',color:'#FF8C00'},
+  {letter:'C',word:'Cat',emoji:'🐱',color:'#FFD93D'},
+  {letter:'D',word:'Dog',emoji:'🐶',color:'#6BCB77'},
+  {letter:'E',word:'Elephant',emoji:'🐘',color:'#4ECDC4'},
+  {letter:'F',word:'Fish',emoji:'🐟',color:'#45B7D1'},
+  {letter:'G',word:'Grapes',emoji:'🍇',color:'#A855F7'},
+  {letter:'H',word:'Hat',emoji:'🎩',color:'#FF6B35'},
+  {letter:'I',word:'Ice Cream',emoji:'🍦',color:'#FF4E91'},
+  {letter:'J',word:'Jellyfish',emoji:'🪼',color:'#6BCB77'},
+  {letter:'K',word:'Kite',emoji:'🪁',color:'#45B7D1'},
+  {letter:'L',word:'Lion',emoji:'🦁',color:'#FFD93D'},
+  {letter:'M',word:'Monkey',emoji:'🐵',color:'#FF8C00'},
+  {letter:'N',word:'Night',emoji:'🌙',color:'#A855F7'},
+  {letter:'O',word:'Orange',emoji:'🍊',color:'#FF6B35'},
+  {letter:'P',word:'Penguin',emoji:'🐧',color:'#4ECDC4'},
+  {letter:'Q',word:'Queen',emoji:'👑',color:'#FFD93D'},
+  {letter:'R',word:'Rainbow',emoji:'🌈',color:'#FF6B6B'},
+  {letter:'S',word:'Sun',emoji:'☀️',color:'#FFD93D'},
+  {letter:'T',word:'Tiger',emoji:'🐯',color:'#FF8C00'},
+  {letter:'U',word:'Umbrella',emoji:'☂️',color:'#6BCB77'},
+  {letter:'V',word:'Volcano',emoji:'🌋',color:'#FF6B35'},
+  {letter:'W',word:'Whale',emoji:'🐋',color:'#45B7D1'},
+  {letter:'X',word:'Xylophone',emoji:'🎶',color:'#A855F7'},
+  {letter:'Y',word:'Yak',emoji:'🐂',color:'#6BCB77'},
+  {letter:'Z',word:'Zebra',emoji:'🦓',color:'#FF4E91'},
+];
+
+const READING_PASSAGES = [
+  {id:1,title:'The Happy Cat',emoji:'🐱',color:'#FF6B6B',text:'The cat is small. The cat likes milk. The cat can run fast. The cat plays with a ball. The cat sleeps in the sun.'},
+  {id:2,title:'The Big Tree',emoji:'🌳',color:'#6BCB77',text:'The tree is big and tall. Birds live in the tree. The tree has green leaves. Children play under the tree. The tree gives us cool shade.'},
+  {id:3,title:'My Friend',emoji:'👫',color:'#45B7D1',text:'My friend is kind. We play together every day. We share our toys. My friend helps me learn. I love my friend very much.'},
+  {id:4,title:'The Yellow Sun',emoji:'☀️',color:'#FFD93D',text:'The sun is yellow and bright. It rises every morning. The sun gives us light and warmth. Plants need the sun to grow. The sun makes us happy.'},
+];
+
+const QUIZ_QUESTIONS = [
+  {q:'What is 4 × 3?',options:['10','12','14','16'],answer:'12'},
+  {q:'What is 5 × 5?',options:['20','25','30','35'],answer:'25'},
+  {q:'What is 2 × 8?',options:['14','16','18','20'],answer:'16'},
+  {q:'A for ___?',options:['Ant','Apple','Ape','Arrow'],answer:'Apple'},
+  {q:'B for ___?',options:['Bear','Bird','Ball','Boat'],answer:'Ball'},
+  {q:'How many legs does a cat have?',options:['2','4','6','8'],answer:'4'},
+  {q:'What color is the sky?',options:['Green','Red','Blue','Yellow'],answer:'Blue'},
+  {q:'What is 3 × 7?',options:['18','21','24','27'],answer:'21'},
+  {q:'Which animal says "Moo"?',options:['Dog','Cat','Cow','Pig'],answer:'Cow'},
+  {q:'What is 6 × 4?',options:['20','22','24','26'],answer:'24'},
+];
+
+const OPT_COLORS = ['#FF6B6B','#FF8C00','#45B7D1','#A855F7'];
+const OPT_LABELS = ['A','B','C','D'];
+const NUM_COLORS = ['#FF6B6B','#FF8C00','#FFD93D','#6BCB77','#4ECDC4','#45B7D1','#A855F7','#FF4E91'];
+const MUL_COLORS = {2:'#FF6B6B',3:'#FF8C00',4:'#FFD93D',5:'#6BCB77',6:'#4ECDC4',7:'#45B7D1',8:'#A855F7',9:'#FF4E91'};
+const NUM_NAMES = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten',
+  'Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
+const TENS = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+const EMOJIS = ['🍎','⭐','🌟','🎈','🍭','🎉','🦋','🌸','🍦','🎯'];
+
+/* =============================================================
+   PROGRESS STATE
+============================================================= */
+let progress = {alphabet:0, numbers:0, tables:[], reading:[], quizScore:0};
+
+/* =============================================================
+   SPEECH
+============================================================= */
+function speak(text, rate=0.9){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = rate; u.pitch = 1.2;
+  window.speechSynthesis.speak(u);
+}
+
+/* =============================================================
+   FLOATING STARS
+============================================================= */
+function showStars(){
+  const container = document.getElementById('star-container');
+  container.innerHTML='';
+  const starEmojis=['⭐','🌟','✨','💫'];
+  for(let i=0;i<18;i++){
+    const s = document.createElement('div');
+    s.className='star-particle';
+    s.style.left = Math.random()*95+'%';
+    s.style.top  = Math.random()*95+'%';
+    s.style.fontSize = (1.2+Math.random()*1.5)+'rem';
+    s.style.animationDelay = Math.random()*0.5+'s';
+    s.textContent = starEmojis[Math.floor(Math.random()*4)];
+    container.appendChild(s);
+  }
+  setTimeout(()=>container.innerHTML='', 2000);
+}
+
+/* =============================================================
+   PAGE NAVIGATION
+============================================================= */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const labels = ['home','alphabet','numbers','multiplication','reading','quiz','dashboard'];
+  btns.forEach((b,i)=>{ if(labels[i]===id) b.classList.add('active'); });
+  window.scrollTo(0,0);
+  if(id==='dashboard') renderDashboard();
+}
+
+/* =============================================================
+   HOME PAGE INIT
+============================================================= */
+(function initHome(){
+  // Floaters
+  const floaterEmojis=['🌟','⭐','🎈','🦋','🌈','🎉','💫','🌸'];
+  const fContainer = document.getElementById('heroFloaters');
+  floaterEmojis.forEach((e,i)=>{
+    const span = document.createElement('span');
+    span.className='floater';
+    span.style.left=(5+i*12)+'%';
+    span.style.top=(10+(i%3)*22)+'%';
+    span.style.fontSize=(1.5+Math.random()*1.3)+'rem';
+    span.style.animationDuration=(2+i*0.25)+'s';
+    span.textContent=e;
+    fContainer.appendChild(span);
+  });
+
+  // Section cards
+  const cards=[
+    {id:'alphabet',label:'Alphabet',emoji:'🔤',color:'#FF6B6B',bg:'linear-gradient(135deg,#ff9a9e,#fad0c4)',desc:'Learn A to Z'},
+    {id:'numbers',label:'Numbers',emoji:'🔢',color:'#FF8C00',bg:'linear-gradient(135deg,#ffecd2,#fcb69f)',desc:'Count 1 to 100'},
+    {id:'multiplication',label:'Times Tables',emoji:'✖️',color:'#6BCB77',bg:'linear-gradient(135deg,#d4fc79,#96e6a1)',desc:'Master math'},
+    {id:'reading',label:'Reading',emoji:'📖',color:'#45B7D1',bg:'linear-gradient(135deg,#a1c4fd,#c2e9fb)',desc:'Fun stories'},
+    {id:'quiz',label:'Quiz',emoji:'🎯',color:'#A855F7',bg:'linear-gradient(135deg,#e0c3fc,#8ec5fc)',desc:'Test yourself'},
+    {id:'dashboard',label:'My Progress',emoji:'📊',color:'#FF4E91',bg:'linear-gradient(135deg,#f093fb,#f5576c)',desc:'See your stars'},
+  ];
+  const container = document.getElementById('sectionCards');
+  cards.forEach(c=>{
+    const div = document.createElement('div');
+    div.className='section-card';
+    div.style.background=c.bg;
+    div.innerHTML=`
+      <div class="section-card-icon">${c.emoji}</div>
+      <div class="section-card-title" style="color:${c.color}">${c.label}</div>
+      <div class="section-card-desc">${c.desc}</div>`;
+    div.onclick=()=>showPage(c.id);
+    container.appendChild(div);
+  });
+})();
+
+/* =============================================================
+   ALPHABET PAGE
+============================================================= */
+let alphaIdx=0, alphaShowGrid=false;
+
+function initAlphabet(){
+  // Build grid
+  const grid = document.getElementById('alphaGrid');
+  grid.innerHTML='';
+  ALPHABET_DATA.forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.className='alpha-grid-item';
+    d.style.background=a.color;
+    d.innerHTML=`<div class="alpha-grid-letter">${a.letter}</div><div class="alpha-grid-emoji">${a.emoji}</div>`;
+    d.onclick=()=>{ alphaIdx=i; toggleAlphaView(false); renderAlpha(); };
+    grid.appendChild(d);
+  });
+  // Build dots
+  const dotsC = document.getElementById('alphaDots');
+  dotsC.innerHTML='';
+  ALPHABET_DATA.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='alpha-dot';
+    d.id='alphaDot'+i;
+    d.onclick=()=>{ alphaIdx=i; renderAlpha(); };
+    dotsC.appendChild(d);
+  });
+  renderAlpha();
+}
+
+function renderAlpha(){
+  const a=ALPHABET_DATA[alphaIdx];
+  document.getElementById('alphaLetter').textContent=a.letter;
+  document.getElementById('alphaEmoji').textContent=a.emoji;
+  document.getElementById('alphaWord').textContent=`${a.letter} for ${a.word}`;
+  document.getElementById('alphaCard').style.borderColor=a.color;
+  document.getElementById('alphaLetter').style.color=a.color;
+  document.getElementById('alphaSpeakBtn').style.background=`linear-gradient(135deg,${a.color},${a.color}aa)`;
+  document.getElementById('alphaCounter').textContent=`${alphaIdx+1} / 26`;
+  document.getElementById('alphaPrev').disabled=alphaIdx===0;
+  document.getElementById('alphaNext').disabled=alphaIdx===25;
+  document.querySelectorAll('.alpha-dot').forEach((d,i)=>{
+    d.style.background = i===alphaIdx ? a.color : i<alphaIdx ? '#6BCB77' : '#ddd';
+    d.style.transform = i===alphaIdx ? 'scale(1.6)' : 'scale(1)';
+  });
+  // Animate card
+  const card=document.getElementById('alphaCard');
+  card.style.animation='none'; void card.offsetWidth; card.style.animation='slideIn .4s ease';
+  // progress
+  progress.alphabet = Math.max(progress.alphabet, Math.round(((alphaIdx+1)/26)*100));
+}
+
+function alphaGo(dir){
+  alphaIdx=Math.max(0,Math.min(25,alphaIdx+dir));
+  renderAlpha();
+}
+function alphaPronounce(){
+  const a=ALPHABET_DATA[alphaIdx];
+  const btn=document.getElementById('alphaSpeakBtn');
+  btn.textContent='🔊 Speaking...';
+  btn.style.animation='pulse .5s infinite';
+  speak(`${a.letter} for ${a.word}`, 0.7);
+  setTimeout(()=>{ btn.textContent='🔊 Listen'; btn.style.animation='none'; }, 2200);
+}
+function toggleAlphaView(force){
+  alphaShowGrid = (force!==undefined) ? force : !alphaShowGrid;
+  document.getElementById('alphaFocus').style.display = alphaShowGrid ? 'none' : 'block';
+  document.getElementById('alphaGrid').style.display  = alphaShowGrid ? 'grid' : 'none';
+  document.getElementById('alphaToggleBtn').textContent = alphaShowGrid ? '🎯 Focus Mode' : '🔤 See All Letters';
+}
+
+/* =============================================================
+   NUMBERS PAGE
+============================================================= */
+let numCurrent=1;
+
+function getNumberName(n){
+  if(n<=20) return NUM_NAMES[n];
+  const t=Math.floor(n/10), u=n%10;
+  return u===0 ? TENS[t] : TENS[t]+'-'+NUM_NAMES[u];
+}
+function numColor(){ return NUM_COLORS[(numCurrent-1)%NUM_COLORS.length]; }
+
+function renderNum(){
+  const c=numColor();
+  const big=document.getElementById('numBig');
+  big.textContent=numCurrent;
+  big.style.color=c;
+  big.style.textShadow=`0 6px 20px ${c}44`;
+  document.getElementById('numName').textContent=getNumberName(numCurrent);
+  document.getElementById('numCard').style.borderColor=c;
+  document.getElementById('numInput').style.borderColor=c;
+  document.getElementById('numInput').value=numCurrent;
+  document.getElementById('numSpeakBtn').style.background=`linear-gradient(135deg,${c},${c}aa)`;
+  document.getElementById('numPrev').disabled=numCurrent===1;
+  document.getElementById('numNext').disabled=numCurrent===100;
+
+  // Emojis
+  const ec=document.getElementById('numEmojis');
+  ec.innerHTML='';
+  const show=Math.min(numCurrent,20);
+  for(let i=0;i<show;i++){
+    const sp=document.createElement('span');
+    sp.textContent=EMOJIS[i%10];
+    sp.style.fontSize=numCurrent>30?'0.85rem':'1.4rem';
+    ec.appendChild(sp);
+  }
+  if(numCurrent>20){
+    const extra=document.createElement('span');
+    extra.textContent=` +${numCurrent-20} more`;
+    extra.style.cssText='font-family:Nunito;font-weight:800;color:#999;font-size:.88rem';
+    ec.appendChild(extra);
+  }
+
+  // Quick btns
+  document.querySelectorAll('.num-quick-btn').forEach(b=>{
+    const v=parseInt(b.dataset.v);
+    b.style.background = v===numCurrent ? c : 'white';
+    b.style.color = v===numCurrent ? 'white' : '#333';
+    b.style.borderColor=c;
+  });
+
+  // Animate
+  const card=document.getElementById('numCard');
+  card.style.animation='none'; void card.offsetWidth; card.style.animation='slideIn .3s ease';
+
+  // progress
+  progress.numbers = Math.max(progress.numbers, numCurrent);
+}
+
+function numGo(dir){
+  numCurrent=Math.max(1,Math.min(100,numCurrent+dir));
+  renderNum();
+}
+function numSetDirect(v){
+  const n=Math.max(1,Math.min(100,parseInt(v)||1));
+  numCurrent=n;
+  renderNum();
+}
+function numPronounce(){
+  const btn=document.getElementById('numSpeakBtn');
+  btn.textContent='🔊 Speaking...';
+  btn.style.animation='pulse .5s infinite';
+  speak(`${numCurrent}. ${getNumberName(numCurrent)}`, 0.8);
+  setTimeout(()=>{ btn.textContent='🔊 Listen'; btn.style.animation='none'; }, 2200);
+}
+
+function initNumbers(){
+  const qc=document.getElementById('numQuick');
+  [1,5,10,20,50,100].forEach(n=>{
+    const b=document.createElement('button');
+    b.className='num-quick-btn'; b.dataset.v=n;
+    b.textContent=n;
+    b.onclick=()=>{ numCurrent=n; renderNum(); };
+    qc.appendChild(b);
+  });
+  renderNum();
+}
+
+/* =============================================================
+   MULTIPLICATION PAGE
+============================================================= */
+let mulTable=null;
+
+function initMultiplication(){
+  const g=document.getElementById('mulTileGrid');
+  g.innerHTML='';
+  [2,3,4,5,6,7,8,9].forEach(t=>{
+    const div=document.createElement('div');
+    div.className='mul-tile';
+    div.style.background=`linear-gradient(135deg,${MUL_COLORS[t]},${MUL_COLORS[t]}99)`;
+    div.id='mulTile'+t;
+    div.innerHTML=`
+      <div class="mul-tile-check" id="mulCheck${t}"></div>
+      <div class="mul-tile-num">${t}</div>
+      <div class="mul-tile-label">${t} Times Table</div>`;
+    div.onclick=()=>mulOpen(t);
+    g.appendChild(div);
+  });
+  updateMulChecks();
+}
+
+function updateMulChecks(){
+  [2,3,4,5,6,7,8,9].forEach(t=>{
+    const el=document.getElementById('mulCheck'+t);
+    if(el) el.textContent = progress.tables.includes(t) ? '✅' : '';
+    const tile=document.getElementById('mulTile'+t);
+    if(tile) tile.style.borderColor = progress.tables.includes(t) ? '#FFD700' : 'white';
+  });
+}
+
+function mulOpen(t){
+  mulTable=t;
+  const c=MUL_COLORS[t];
+  document.getElementById('mulGrid').style.display='none';
+  document.getElementById('mulDetail').style.display='block';
+  document.getElementById('mulTableCard').style.borderColor=c;
+  document.getElementById('mulTableTitle').textContent=`🔢 ${t} Times Table`;
+  document.getElementById('mulTableTitle').style.color=c;
+  document.getElementById('mulReadBtn').style.background=`linear-gradient(135deg,${c},${c}aa)`;
+
+  const rows=document.getElementById('mulTableRows');
+  rows.innerHTML='';
+  for(let i=1;i<=10;i++){
+    const row=document.createElement('div');
+    row.className='mul-row';
+    row.style.background = i%2===0 ? `${c}18` : 'white';
+    row.style.border=`2px solid ${c}33`;
+    row.style.animationDelay=`${i*0.05}s`;
+    row.innerHTML=`
+      <span class="mul-row-lhs">${t} × ${i}</span>
+      <span class="mul-row-eq">=</span>
+      <span class="mul-row-ans" style="color:${c}">${t*i}</span>`;
+    rows.appendChild(row);
+  }
+  // mark progress
+  if(!progress.tables.includes(t)) progress.tables.push(t);
+  updateMulChecks();
+}
+function mulBack(){
+  mulTable=null;
+  document.getElementById('mulGrid').style.display='block';
+  document.getElementById('mulDetail').style.display='none';
+}
+function mulRead(){
+  if(!mulTable) return;
+  const btn=document.getElementById('mulReadBtn');
+  btn.textContent='🔊 Reading...';
+  btn.style.animation='pulse .5s infinite';
+  let text=`The ${mulTable} times table. `;
+  for(let i=1;i<=10;i++) text+=`${mulTable} times ${i} equals ${mulTable*i}. `;
+  speak(text, 0.85);
+  setTimeout(()=>{ btn.textContent='🔊 Read Aloud'; btn.style.animation='none'; }, 15000);
+}
+
+/* =============================================================
+   READING PAGE
+============================================================= */
+let readPassage=null, readWords=[], readWordIdx=-1, readSpeaking=false;
+
+function initReading(){
+  const g=document.getElementById('readGrid');
+  g.innerHTML='';
+  READING_PASSAGES.forEach(p=>{
+    const div=document.createElement('div');
+    div.className='read-card';
+    div.style.borderColor=p.color;
+    div.id='readCard'+p.id;
+    div.innerHTML=`
+      <div class="read-card-icon">${p.emoji}</div>
+      <div class="read-card-title" style="color:${p.color}">${p.title}</div>
+      <div class="read-card-preview">${p.text}</div>`;
+    div.onclick=()=>readOpen(p);
+    g.appendChild(div);
+  });
+  updateReadCards();
+}
+function updateReadCards(){
+  READING_PASSAGES.forEach(p=>{
+    const c=document.getElementById('readCard'+p.id);
+    if(!c) return;
+    if(progress.reading.includes(p.id)){
+      if(!c.querySelector('.read-done')) {
+        const badge=document.createElement('div');
+        badge.className='read-done';
+        badge.style.cssText='text-align:right;font-size:1.2rem';
+        badge.textContent='✅';
+        c.prepend(badge);
+      }
+    }
+  });
+}
+function readOpen(p){
+  readPassage=p;
+  readWords=p.text.split(' ');
+  document.getElementById('readGrid').style.display='none';
+  document.getElementById('readDetail').style.display='block';
+  document.getElementById('readPassageCard').style.borderColor=p.color;
+  document.getElementById('readPassageIcon').textContent=p.emoji;
+  document.getElementById('readPassageTitle').textContent=p.title;
+  document.getElementById('readPassageTitle').style.color=p.color;
+  document.getElementById('readPlayBtn').style.background=`linear-gradient(135deg,${p.color},${p.color}aa)`;
+  renderReadText();
+}
+function renderReadText(highlightIdx=-1){
+  const container=document.getElementById('readText');
+  container.innerHTML='';
+  readWords.forEach((w,i)=>{
+    const span=document.createElement('span');
+    span.className='read-word';
+    span.id='rw'+i;
+    span.textContent=w+' ';
+    if(i===highlightIdx){
+      span.classList.add('highlight');
+      span.style.background=readPassage.color;
+    }
+    container.appendChild(span);
+  });
+}
+function readPlay(){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  readSpeaking=true;
+  document.getElementById('readPlayBtn').style.display='none';
+  document.getElementById('readStopBtn').style.display='inline-block';
+
+  const utter=new SpeechSynthesisUtterance(readPassage.text);
+  utter.rate=0.75; utter.pitch=1.1;
+  utter.onboundary=e=>{
+    if(e.name==='word'){
+      let charCount=0, wIdx=0;
+      for(let i=0;i<readWords.length;i++){
+        if(charCount>=e.charIndex){ wIdx=i; break; }
+        charCount+=readWords[i].length+1;
+      }
+      renderReadText(wIdx);
+    }
+  };
+  utter.onend=()=>{
+    readSpeaking=false;
+    renderReadText();
+    document.getElementById('readPlayBtn').style.display='inline-block';
+    document.getElementById('readStopBtn').style.display='none';
+    if(!progress.reading.includes(readPassage.id)) progress.reading.push(readPassage.id);
+    updateReadCards();
+  };
+  window.speechSynthesis.speak(utter);
+}
+function readStop(){
+  window.speechSynthesis.cancel();
+  readSpeaking=false;
+  renderReadText();
+  document.getElementById('readPlayBtn').style.display='inline-block';
+  document.getElementById('readStopBtn').style.display='none';
+}
+function readBack(){
+  readStop();
+  document.getElementById('readGrid').style.display='grid';
+  document.getElementById('readDetail').style.display='none';
+}
+
+/* =============================================================
+   QUIZ PAGE
+============================================================= */
+let quizIdx=0, quizScore=0, quizAnswered=false;
+
+function renderQuiz(){
+  const q=QUIZ_QUESTIONS[quizIdx];
+  document.getElementById('quizActive').style.display='flex';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizProgressBar').style.width=`${(quizIdx/QUIZ_QUESTIONS.length)*100}%`;
+  document.getElementById('quizNum').textContent=`Question ${quizIdx+1} of ${QUIZ_QUESTIONS.length}`;
+  document.getElementById('quizScoreLabel').textContent=`⭐ Score: ${quizScore}`;
+  document.getElementById('quizQuestion').textContent=q.q;
+  document.getElementById('quizFeedback').style.display='none';
+  quizAnswered=false;
+
+  const opts=document.getElementById('quizOptions');
+  opts.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.style.borderColor=OPT_COLORS[i];
+    btn.innerHTML=`<span class="quiz-opt-label" style="background:${OPT_COLORS[i]}">${OPT_LABELS[i]}</span>${opt}`;
+    btn.onclick=()=>quizAnswer(opt,btn,q);
+    opts.appendChild(btn);
+  });
+  // Animate
+  const card=document.getElementById('quizCard');
+  card.style.animation='none'; void card.offsetWidth; card.style.animation='slideIn .4s ease';
+}
+
+function quizAnswer(chosen, btn, q){
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const correct=(chosen===q.answer);
+  // Style all buttons
+  document.querySelectorAll('.quiz-opt').forEach(b=>{
+    b.classList.add('answered');
+    b.style.cursor='default';
+    const optText=b.childNodes[1]?.textContent||b.textContent.slice(1);
+    if(optText===q.answer){ b.classList.add('correct'); b.innerHTML+=` ✅`; }
+    else if(b===btn && !correct){ b.classList.add('wrong'); b.innerHTML+=` ❌`; }
+  });
+  if(correct){
+    quizScore++;
+    showStars();
+    speak('Correct! Great job!',1.0);
+    document.getElementById('quizFeedbackText').textContent='🎉 Correct! Amazing!';
+    document.getElementById('quizFeedbackText').style.color='#6BCB77';
+  } else {
+    speak(`Oops! The answer is ${q.answer}`,0.9);
+    document.getElementById('quizFeedbackText').textContent=`❌ Oops! Answer: ${q.answer}`;
+    document.getElementById('quizFeedbackText').style.color='#FF6B6B';
+  }
+  document.getElementById('quizScoreLabel').textContent=`⭐ Score: ${quizScore}`;
+  document.getElementById('quizNextBtn').textContent = (quizIdx+1>=QUIZ_QUESTIONS.length) ? '🏁 See Results!' : 'Next Question ▶';
+  document.getElementById('quizFeedback').style.display='block';
+}
+
+function quizNext(){
+  quizIdx++;
+  if(quizIdx>=QUIZ_QUESTIONS.length){
+    quizShowResult();
+  } else {
+    renderQuiz();
+  }
+}
+
+function quizShowResult(){
+  const pct=Math.round((quizScore/QUIZ_QUESTIONS.length)*100);
+  progress.quizScore=Math.max(progress.quizScore,quizScore);
+  document.getElementById('quizActive').style.display='none';
+  document.getElementById('quizResult').style.display='flex';
+  document.getElementById('resultTrophy').textContent = pct>=80?'🏆':pct>=60?'🥈':'🌟';
+  document.getElementById('resultScore').textContent=`${quizScore}/${QUIZ_QUESTIONS.length}`;
+  document.getElementById('resultStars').textContent='⭐'.repeat(Math.ceil((quizScore/QUIZ_QUESTIONS.length)*5));
+  document.getElementById('resultMsg').textContent = pct>=80?'Amazing work! You\'re a star! 🌟':pct>=60?'Good job! Keep practicing! 💪':'Keep learning, you got this! 📚';
+  showStars();
+}
+
+function quizRestart(){
+  quizIdx=0; quizScore=0; quizAnswered=false;
+  renderQuiz();
+}
+
+/* =============================================================
+   DASHBOARD
+============================================================= */
+function renderDashboard(){
+  const alphaP = progress.alphabet||0;
+  const numP   = Math.round((progress.numbers/100)*100)||0;
+  const tabP   = Math.round((progress.tables.length/8)*100);
+  const readP  = Math.round((progress.reading.length/READING_PASSAGES.length)*100);
+  const quizP  = Math.round((progress.quizScore/QUIZ_QUESTIONS.length)*100)||0;
+
+  const stats=[
+    {label:'Alphabet',v:alphaP,emoji:'🔤',color:'#FF6B6B'},
+    {label:'Numbers',v:numP,emoji:'🔢',color:'#FF8C00'},
+    {label:'Times Tables',v:tabP,emoji:'✖️',color:'#6BCB77'},
+    {label:'Reading',v:readP,emoji:'📖',color:'#45B7D1'},
+    {label:'Quiz',v:quizP,emoji:'🎯',color:'#A855F7'},
+  ];
+
+  const totalStars=Math.floor((alphaP+numP+tabP+readP+quizP)/100);
+  document.getElementById('dashStars').textContent='⭐'.repeat(Math.max(1,totalStars));
+
+  // Bars
+  const bc=document.getElementById('dashBars');
+  bc.innerHTML='';
+  stats.forEach(s=>{
+    bc.innerHTML+=`
+      <div class="dash-bar-item">
+        <div class="dash-bar-labels">
+          <span class="dash-bar-name">${s.emoji} ${s.label}</span>
+          <span class="dash-bar-pct" style="color:${s.color}">${s.v}%</span>
+        </div>
+        <div class="dash-bar-bg">
+          <div class="dash-bar-fill" style="width:${s.v}%;background:linear-gradient(135deg,${s.color},${s.color}88)"></div>
+        </div>
+      </div>`;
+  });
+
+  // Donut
+  const canvas=document.getElementById('donutCanvas');
+  const ctx=canvas.getContext('2d');
+  const sz=220, cx=sz/2, cy=sz/2, r=sz*0.35;
+  ctx.clearRect(0,0,sz,sz);
+  const total=stats.reduce((s,x)=>s+x.v,0)||1;
+  let start=-Math.PI/2;
+  stats.forEach(s=>{
+    const slice=(s.v/total)*2*Math.PI;
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,start,start+slice);
+    ctx.closePath(); ctx.fillStyle=s.color;
+    ctx.fill(); ctx.strokeStyle='white'; ctx.lineWidth=3; ctx.stroke();
+    start+=slice;
+  });
+  ctx.beginPath(); ctx.arc(cx,cy,r*.5,0,2*Math.PI);
+  ctx.fillStyle='white'; ctx.fill();
+  const overall=Math.round((alphaP+numP+tabP+readP+quizP)/5);
+  ctx.fillStyle='#333'; ctx.font='bold 16px Nunito'; ctx.textAlign='center';
+  ctx.fillText(overall+'%',cx,cy+5);
+  ctx.fillStyle='#888'; ctx.font='12px Nunito';
+  ctx.fillText('Overall',cx,cy+22);
+
+  // Legend
+  const lc=document.getElementById('dashLegend');
+  lc.innerHTML='';
+  stats.forEach(s=>{
+    lc.innerHTML+=`<div class="dash-legend-item">
+      <div class="dash-legend-dot" style="background:${s.color}"></div>
+      <span class="dash-legend-label">${s.label}</span>
+    </div>`;
+  });
+}
+
+/* =============================================================
+   WORD PRONOUNCER
+============================================================= */
+function pronounceWord(){
+  const word=document.getElementById('pronouncerInput').value.trim();
+  if(!word) return;
+  const btn=document.getElementById('pronouncerBtn');
+  btn.textContent='🔊 Speaking...';
+  btn.style.animation='pulse .5s infinite';
+  speak(word, 0.7);
+  setTimeout(()=>{ btn.textContent='🔊 Pronounce'; btn.style.animation='none'; }, 2200);
+}
+
+/* =============================================================
+   BOOT
+============================================================= */
+initAlphabet();
+initNumbers();
+initMultiplication();
+initReading();
+renderQuiz();
+</script>
+</body>
+</html>
